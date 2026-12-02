@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "assets.h"
+#include "controls.h"
 #include "drally.h"
 #include "fixed.h"
 #include "network.h"
@@ -550,32 +551,32 @@ void enter_shop(void)
             }
         }
         switch (key[0]) {
-        case 0x3b:
+        case KEY_F1:
             if (multiplayer_enabled)
                 show_menu_chat();
             break;
-        case 0x48:
-        case 0xc8:
+        case KEY_KP_UP:
+        case KEY_UP:
             focus_shop_left();
     SHOP_TEMP_W() SHOP_TEMP_B() SHOP_TEMP_D() SHOP_TEMP_B()
             break;
-        case 0x50:
-        case 0xd0:
+        case KEY_KP_DOWN:
+        case KEY_DOWN:
             focus_shop_right();
             break;
-        case 0x4b:
-        case 0xcb:
+        case KEY_KP_LEFT:
+        case KEY_LEFT:
             move_shop_selection_left();
             break;
-        case 0x4d:
-        case 0xcd:
+        case KEY_KP_RIGHT:
+        case KEY_RIGHT:
             move_shop_selection_right();
             break;
-        case 0x1c:
-        case 0x9c:
+        case KEY_ENTER:
+        case KEY_KP_ENTER:
             handle_shop_action();
             break;
-        case 1:
+        case KEY_ESC:
             done = -1;
             break;
         }

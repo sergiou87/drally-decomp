@@ -11,13 +11,13 @@ void __interrupt uart_interrupt_handler(void)
 
     while (!finished) {
         switch (inp(uart_port_base + UART_IIR) & 7) {
-        case 0:
+        case UART_IIR_MODEM_STATUS:
             uart_modem_status = inp(uart_port_base + UART_MSR);
             break;
-        case 6:
+        case UART_IIR_LINE_STATUS:
             uart_line_status = inp(uart_port_base + UART_LSR);
             break;
-        case 2:
+        case UART_IIR_TX_EMPTY:
             count = uart_transmit_fifo_size;
             while ((position = network_drain_ring->read_index) != network_drain_ring->write_index) {
                 if (count-- == 0)
@@ -27,7 +27,7 @@ void __interrupt uart_interrupt_handler(void)
                 ++network_drain_ring->read_index;
             }
             break;
-        case 4:
+        case UART_IIR_RX_DATA:
             do {
                 value = inp(uart_port_base);
                 position = network_control_ring->write_index;

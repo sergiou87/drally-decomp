@@ -25,4 +25,9 @@
 #define PALETTE_COLORS          256
 #define PALETTE_BYTES           (PALETTE_COLORS * 3)
 
+/* SVGA bank-switching driver kinds */
+#define VIDEO_BANK_VESA         0
+#define VIDEO_BANK_TRIDENT      1
+#define VIDEO_BANK_CIRRUS       2
+
 #endif

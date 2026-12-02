@@ -342,7 +342,7 @@ int select_menu_item(int menu)
         /* Retains the original Watcom signed switch tree. */
         case -1:
             break;
-        case 1:
+        case KEY_ESC:
             if (menu == 0) {
                 if (menu_layouts[menu].selection != menu_layouts[menu].item_count - 1) {
                     menu_select_last(menu);
@@ -353,23 +353,23 @@ int select_menu_item(int menu)
                 play_sound_effect(1, 22, 0, menu_sound_volume, sound_effect_pitches[23], MIXER_PAN_CENTER);
             }
             break;
-        case 0x1c:
-        case 0x39:
-        case 0x9c:
+        case KEY_ENTER:
+        case KEY_SPACE:
+        case KEY_KP_ENTER:
             result = menu_layouts[menu].selection;
             play_sound_effect(1, 28, 0, menu_sound_volume, sound_effect_pitches[29], MIXER_PAN_CENTER);
             break;
-        case 0x3b:
+        case KEY_F1:
             if (multiplayer_enabled)
                 show_menu_chat();
             break;
-        case 0x48:
-        case 0xc8:
+        case KEY_KP_UP:
+        case KEY_UP:
             menu_move_up(menu);
             play_sound_effect(1, 25, 0, menu_sound_volume, sound_effect_pitches[26], MIXER_PAN_CENTER);
             break;
-        case 0x50:
-        case 0xd0:
+        case KEY_KP_DOWN:
+        case KEY_DOWN:
             menu_move_down(menu);
             play_sound_effect(1, 25, 0, menu_sound_volume, sound_effect_pitches[26], MIXER_PAN_CENTER);
             break;
@@ -412,14 +412,14 @@ unsigned char confirm_menu_action(int x, int y, int mode, int *accepted)
         if (key == KEY_Y)
             key = 0xcb;
         if (key == KEY_N)
-            key = 0xcd;
+            key = KEY_RIGHT;
         switch (key) {
-        case 0x3b:
+        case KEY_F1:
             if (multiplayer_enabled)
                 show_menu_chat();
             break;
-        case 0x4b:
-        case 0xcb:
+        case KEY_KP_LEFT:
+        case KEY_LEFT:
             if (selection == 0)
                 play_sound_effect(1, 25, 0, menu_sound_volume, sound_effect_pitches[26], MIXER_PAN_CENTER);
             selection = 1;
@@ -428,8 +428,8 @@ unsigned char confirm_menu_action(int x, int y, int mode, int *accepted)
             draw_bitmap_text(big_font_white, help_font_widths, "yes", (yes_offset = offset - 4457));
             draw_bitmap_text(big_font_yellow, help_font_widths, "no", (no_offset = offset - 4287));
             break;
-        case 0x4d:
-        case 0xcd:
+        case KEY_KP_RIGHT:
+        case KEY_RIGHT:
             if (selection == 1)
                 play_sound_effect(1, 25, 0, menu_sound_volume, sound_effect_pitches[26], MIXER_PAN_CENTER);
             selection = 0;
@@ -438,11 +438,11 @@ unsigned char confirm_menu_action(int x, int y, int mode, int *accepted)
             draw_bitmap_text(big_font_yellow, help_font_widths, "yes", (yes_offset = offset - 4457));
             draw_bitmap_text(big_font_white, help_font_widths, "no", (no_offset = offset - 4287));
             break;
-        case 0x1c:
-        case 0x9c:
+        case KEY_ENTER:
+        case KEY_KP_ENTER:
             result = -1;
             break;
-        case 1:
+        case KEY_ESC:
             if (mode) {
                 selection = 0;
                 result = -2;
@@ -1201,12 +1201,12 @@ int edit_save_label(char *text, int x, int y, const unsigned char *allowed,
         update_text_entry_cursor(x, y, advance, third, origin_x, origin_y);
         key = read_key();
         switch (key) {
-        case 59:
+        case KEY_F1:
             if (first && multiplayer_enabled)
                 show_menu_chat();
             break;
-        case 72:
-        case 200:
+        case KEY_KP_UP:
+        case KEY_UP:
             if (third) {
                 play_sound_effect(1, 25, 0, menu_sound_volume, sound_effect_pitches[26], MIXER_PAN_CENTER);
                 if (face > 0)
@@ -1236,8 +1236,8 @@ int edit_save_label(char *text, int x, int y, const unsigned char *allowed,
                 key = 0;
             }
             break;
-        case 80:
-        case 208:
+        case KEY_KP_DOWN:
+        case KEY_DOWN:
             if (third) {
                 play_sound_effect(1, 25, 0, menu_sound_volume, sound_effect_pitches[26], MIXER_PAN_CENTER);
                 if (face < 19)
@@ -1268,8 +1268,8 @@ int edit_save_label(char *text, int x, int y, const unsigned char *allowed,
                 key = 0;
             }
             break;
-        case 75:
-        case 203:
+        case KEY_KP_LEFT:
+        case KEY_LEFT:
             if (third) {
                 if (color > 0)
                     color -= 2;
@@ -1286,8 +1286,8 @@ int edit_save_label(char *text, int x, int y, const unsigned char *allowed,
                 key = 0;
             }
             break;
-        case 77:
-        case 205:
+        case KEY_KP_RIGHT:
+        case KEY_RIGHT:
             if (third) {
                 if (color < 253)
                     color += 2;
@@ -1304,12 +1304,12 @@ int edit_save_label(char *text, int x, int y, const unsigned char *allowed,
                 key = 0;
             }
             break;
-        case 1:
+        case KEY_ESC:
             if (second)
                 return 0;
             break;
-        case 28:
-        case 156:
+        case KEY_ENTER:
+        case KEY_KP_ENTER:
             if (strlen(buffer) > 0)
                 done = -1;
             if (third)
@@ -1317,7 +1317,7 @@ int edit_save_label(char *text, int x, int y, const unsigned char *allowed,
             if (third)
                 player_profiles[current_profile].car_color = color;
             break;
-        case 14:
+        case KEY_BACKSPACE:
             if (strlen(buffer) > 0) {
                 advance -= (unsigned char)font_widths[(unsigned char)buffer[strlen(buffer) - 1]];
                 for (i = 0; i < 32; ++i)
@@ -1372,20 +1372,20 @@ int edit_modem_string(char *text, int x, int y, const unsigned char *allowed,
         update_text_entry_cursor(x, y, advance, 0, origin_x, origin_y);
         key = read_key_pair();
         switch (key & 255) {
-        case 59:
+        case KEY_F1:
             if (first && multiplayer_enabled)
                 show_menu_chat();
             break;
-        case 1:
+        case KEY_ESC:
             if (second)
                 return 0;
             break;
-        case 28:
-        case 156:
+        case KEY_ENTER:
+        case KEY_KP_ENTER:
             if (strlen(buffer) > 0)
                 done = -1;
             break;
-        case 14:
+        case KEY_BACKSPACE:
             if (strlen(buffer) > 0) {
                 advance -= (unsigned char)font_widths[(unsigned char)buffer[strlen(buffer) - 1]];
                 for (i = 0; i < 32; ++i)

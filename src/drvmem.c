@@ -124,13 +124,13 @@ void heap_free(void *memory)
         records[index].locked = 0;
     }
     switch (records[index].kind) {
-    case 1:
+    case HEAP_ALLOC_DPMI:
         driver_regs.w.di = records[index].handle;
         driver_regs.w.si = records[index].handle >> 16;
         driver_regs.w.ax = DPMI_FREE_MEMORY_BLOCK;
         int386(INT_DPMI, &driver_regs, &driver_regs);
         break;
-    case 2:
+    case HEAP_ALLOC_DOS:
         driver_regs.w.ax = DPMI_FREE_DOS_MEMORY;
         driver_regs.w.dx = records[index].selector;
         int386(INT_DPMI, &driver_regs, &driver_regs);
@@ -138,7 +138,7 @@ void heap_free(void *memory)
     }
     if (driver_regs.x.cflag)
         driver_fatal_error(0x0e);
-    records[index].kind = 0;
+    records[index].kind = HEAP_ALLOC_FREE;
 }
 void heap_free_all(void)
 {
@@ -171,7 +171,7 @@ void *heap_resize(void *memory, unsigned size)
         int386(INT_DPMI, &driver_regs, &driver_regs);
     }
     switch (records[index].kind) {
-    case 1:
+    case HEAP_ALLOC_DPMI:
         driver_regs.w.ax = DPMI_RESIZE_MEMORY_BLOCK;
         driver_regs.w.di = records[index].handle;
         driver_regs.w.si = records[index].handle >> 16;
@@ -179,7 +179,7 @@ void *heap_resize(void *memory, unsigned size)
         driver_regs.w.cx = size;
         int386(INT_DPMI, &driver_regs, &driver_regs);
         break;
-    case 2:
+    case HEAP_ALLOC_DOS:
         driver_regs.w.ax = DPMI_RESIZE_DOS_MEMORY;
         driver_regs.w.bx = (size + 15) >> 4;
         driver_regs.w.dx = records[index].selector;

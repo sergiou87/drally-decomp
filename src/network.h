@@ -20,6 +20,19 @@
 #define UART_MSR            6   /* Modem Status Register */
 #define UART_SCR            7   /* Scratch Register */
 
+/* UART Interrupt Identification Register (IIR & 7) values */
+#define UART_IIR_MODEM_STATUS   0
+#define UART_IIR_TX_EMPTY       2
+#define UART_IIR_RX_DATA        4
+#define UART_IIR_LINE_STATUS    6
+
+/* Fatal multiplayer error codes */
+#define MP_ERR_LOW_MEMORY       100
+#define MP_ERR_NO_IPX           101
+#define MP_ERR_SOCKET_FULL      102
+#define MP_ERR_SOCKET_OPEN      103
+#define MP_ERR_NO_COM_PORT      104
+
 struct NetworkRing {
     unsigned short write_index;
     unsigned short read_index;

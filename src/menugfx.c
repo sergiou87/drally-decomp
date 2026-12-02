@@ -336,19 +336,19 @@ void fatal_multiplayer_error(void)
     restore_keyboard();
     restore_text_mode();
     switch (multiplayer_error) {
-    case 100:
+    case MP_ERR_LOW_MEMORY:
         printf("DEATH RALLY MP-ERROR: Not enough low memory available. About 570k needed!\n");
         break;
-    case 101:
+    case MP_ERR_NO_IPX:
         printf("DEATH RALLY MP-ERROR: IPX-driver not installed!\n");
         break;
-    case 102:
+    case MP_ERR_SOCKET_FULL:
         printf("DEATH RALLY MP-ERROR: Socket table is full!\n");
         break;
-    case 103:
+    case MP_ERR_SOCKET_OPEN:
         printf("DEATH RALLY MP-ERROR: Socket already open!\n");
         break;
-    case 104:
+    case MP_ERR_NO_COM_PORT:
         printf("DEATH RALLY MP-ERROR: COM-PORT not detected!\n");
         break;
     default:
@@ -372,13 +372,13 @@ void detect_video_bank_kind(void)
             rom[index] -= 0x20;
         }
     }
-    video_bank_kind = 0;
+    video_bank_kind = VIDEO_BANK_VESA;
     index = 0;
     for (; index < 400; ++index) {
         if (rom[index] == 'C' && rom[index + 1] == 'I'
             && rom[index + 2] == 'R' && rom[index + 3] == 'R'
             && rom[index + 4] == 'U' && rom[index + 5] == 'S') {
-            video_bank_kind = 2;
+            video_bank_kind = VIDEO_BANK_CIRRUS;
         }
     }
 }
@@ -870,9 +870,9 @@ void _svb_cirrus(int bank);
 void select_video_bank(int bank)
 {
     switch (video_bank_kind) {
-    case 0: _svb_vesa(bank); break;
-    case 1: _svb_trident(bank); break;
-    case 2: _svb_cirrus(bank); break;
+    case VIDEO_BANK_VESA: _svb_vesa(bank); break;
+    case VIDEO_BANK_TRIDENT: _svb_trident(bank); break;
+    case VIDEO_BANK_CIRRUS: _svb_cirrus(bank); break;
     }
 }
 

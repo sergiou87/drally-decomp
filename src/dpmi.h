@@ -68,6 +68,11 @@ struct DosAllocation {
     unsigned char locked;
 };
 
+/* HeapAllocation.kind values */
+#define HEAP_ALLOC_FREE         0
+#define HEAP_ALLOC_DPMI         1
+#define HEAP_ALLOC_DOS          2
+
 struct HeapAllocation {
     unsigned char kind;
     void *address;

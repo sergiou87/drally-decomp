@@ -27,6 +27,11 @@
 #define KEY_RIGHT        0xcd
 #define KEY_DOWN         0xd0
 
+/* ASCII control characters for text-entry / chat input */
+#define ASCII_BS         0x08
+#define ASCII_CR         0x0d
+#define ASCII_ESC        0x1b
+
 /* PC gameport I/O address and button masks (active low) */
 #define GAMEPORT_IO         0x201
 #define GAMEPORT_BUTTON_1   0x10

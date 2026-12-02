@@ -9,31 +9,31 @@ unsigned char detect_sound_device(unsigned char device, unsigned short port,
                                   unsigned char irq, unsigned char dma)
 {
     switch (device) {
-    case 0x10:
-    case 0x18:
+    case SOUND_DEVICE_SB_AUTODETECT:
+    case SOUND_DEVICE_SB_COMPAT:
         if (probe_sb_reset(port)) {
             switch (probe_sb_version(port) >> 8) {
             case 1:
             case 2:
-                if (device == 0x10)
-                    device = 0x11;
+                if (device == SOUND_DEVICE_SB_AUTODETECT)
+                    device = SOUND_DEVICE_SB_MONO;
                 else
-                    device = 0x19;
+                    device = SOUND_DEVICE_SB_COMPAT_MONO;
                 break;
             case 3:
-                if (device == 0x10)
-                    device = 0x12;
+                if (device == SOUND_DEVICE_SB_AUTODETECT)
+                    device = SOUND_DEVICE_SB_PRO;
                 else
-                    device = 0x1a;
+                    device = SOUND_DEVICE_SB_COMPAT_PRO;
                 break;
             default:
-                device = 0x13;
+                device = SOUND_DEVICE_SB16;
                 break;
             }
         }
         return device;
     default:
-        return 0;
+        return SOUND_DEVICE_NONE;
     }
 }
 
@@ -49,7 +49,7 @@ unsigned char detect_gus_environment(unsigned char *device, unsigned short *port
         *port = ((base) > 0 ? (base) : -(base));
         *dma = max(((dma1) > 0 ? (dma1) : -(dma1)), ((dma2) > 0 ? (dma2) : -(dma2)));
         *irq = min(((irq1) > 0 ? (irq1) : -(irq1)), ((irq2) > 0 ? (irq2) : -(irq2)));
-        *device = 0x20;
+        *device = SOUND_DEVICE_GUS;
         return *device && *port && *irq && *dma;
     }
     return 0;
@@ -101,24 +101,24 @@ int detect_sb_environment(unsigned char *device, unsigned short *port,
         }
         if (*port && *irq) {
             probe_port = *port;
-            detected = 0x10;
+            detected = SOUND_DEVICE_SB_AUTODETECT;
             if (probe_sb_reset(probe_port)) {
                 switch (probe_sb_version(probe_port) >> 8) {
                 case 1:
                 case 2:
-                    detected = 0x11;
+                    detected = SOUND_DEVICE_SB_MONO;
                     break;
                 case 3:
-                    detected = 0x12;
+                    detected = SOUND_DEVICE_SB_PRO;
                     break;
                 default:
-                    detected = 0x13;
+                    detected = SOUND_DEVICE_SB16;
                     break;
                 }
             }
             *device = detected;
         }
-        if (*device == 0x13 && high_dma)
+        if (*device == SOUND_DEVICE_SB16 && high_dma)
             *dma = high_dma;
         return *device && *port && *irq && *dma;
     }
@@ -135,36 +135,36 @@ unsigned char apply_sound_device(unsigned char device, unsigned short port,
     detected_dma = 0;
     detected_device = 0;
     switch (device) {
-    case 1:
-    case 2:
+    case SOUND_DEVICE_PC_SPEAKER:
+    case SOUND_DEVICE_LPT_DAC:
         return 1;
-    case 0x10:
+    case SOUND_DEVICE_SB_AUTODETECT:
         break;
-    case 0x18:
+    case SOUND_DEVICE_SB_COMPAT:
         return 0;
-    case 0x20:
-    case 0x21:
+    case SOUND_DEVICE_GUS:
+    case SOUND_DEVICE_GUS_SOFTWARE:
         if (detect_gus_environment(&detected_device, &detected_port, &detected_irq, &detected_dma)
                 && port == detected_port && irq == detected_irq && dma == detected_dma)
             return 1;
         break;
-    case 0x11:
-    case 0x19:
+    case SOUND_DEVICE_SB_MONO:
+    case SOUND_DEVICE_SB_COMPAT_MONO:
         if (detect_sb_environment(&detected_device, &detected_port, &detected_irq, &detected_dma)
-                && detected_device == 0x11 && port == detected_port
+                && detected_device == SOUND_DEVICE_SB_MONO && port == detected_port
                 && irq == detected_irq && dma == detected_dma)
             return 1;
         break;
-    case 0x12:
-    case 0x1a:
+    case SOUND_DEVICE_SB_PRO:
+    case SOUND_DEVICE_SB_COMPAT_PRO:
         if (detect_sb_environment(&detected_device, &detected_port, &detected_irq, &detected_dma)
-                && detected_device == 0x12 && port == detected_port
+                && detected_device == SOUND_DEVICE_SB_PRO && port == detected_port
                 && irq == detected_irq && dma == detected_dma)
             return 1;
         break;
-    case 0x13:
+    case SOUND_DEVICE_SB16:
         if (detect_sb_environment(&detected_device, &detected_port, &detected_irq, &detected_dma)
-                && detected_device == 0x13 && port == detected_port
+                && detected_device == SOUND_DEVICE_SB16 && port == detected_port
                 && irq == detected_irq && dma == detected_dma)
             return 1;
         break;
@@ -178,6 +178,6 @@ void detect_sound_configuration(unsigned char *device, unsigned short *port,
     if (!detect_gus_environment(device, port, irq, dma)
             && !detect_sb_environment(device, port, irq, dma)) {
         *port = *irq = *dma = 0;
-        *device = 1;
+        *device = SOUND_DEVICE_PC_SPEAKER;
     }
 }

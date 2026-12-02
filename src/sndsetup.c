@@ -15,18 +15,18 @@ void setup_game_sound(void)
     unsigned char dma;
 
     detect_sound_configuration(&device, &port, &irq, &dma);
-    if (device == 1)
-        device = 0;
+    if (device == SOUND_DEVICE_PC_SPEAKER)
+        device = SOUND_DEVICE_NONE;
     if (!find_argument("/s")) {
-        if (device == 0x20)
+        if (device == SOUND_DEVICE_GUS)
             printf("Detected Gravis UltraSound\n");
-        if (device != 0x20)
+        if (device != SOUND_DEVICE_GUS)
             printf("card=%d\n", device);
-        if (device != 0x20)
+        if (device != SOUND_DEVICE_GUS)
             printf("port=%x\n", port);
-        if (device != 0x20)
+        if (device != SOUND_DEVICE_GUS)
             printf("irq=%d\n", irq);
-        if (device != 0x20)
+        if (device != SOUND_DEVICE_GUS)
             printf("dma=%d\n", dma);
     } else {
         printf(sound_card_menu_separator);
@@ -40,15 +40,15 @@ void setup_game_sound(void)
         printf(sound_setup_choice_prompt);
         scanf("%d", &device);
         if (device == 1)
-            device = 0x20;
+            device = SOUND_DEVICE_GUS;
         if (device == 2)
-            device = 0x11;
+            device = SOUND_DEVICE_SB_MONO;
         if (device == 3)
-            device = 0x12;
+            device = SOUND_DEVICE_SB_PRO;
         if (device == 4)
-            device = 0x13;
+            device = SOUND_DEVICE_SB16;
         if (device == 5)
-            device = 0x18;
+            device = SOUND_DEVICE_SB_COMPAT;
         if (device) {
             printf(sound_port_menu_separator);
             printf(sound_port_menu_heading);

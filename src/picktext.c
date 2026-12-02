@@ -19,26 +19,26 @@ void update_pickup_labels(void)
                 - camera_y;
             if (x >= -18 && x < 320 && y >= 0 && y + 6 < 200) {
                 switch (race_pickups[index].kind) {
-                case 1:
-                case 2:
+                case PICKUP_AMMO:
+                case PICKUP_TURBO:
                     break;
-                case 3:
+                case PICKUP_MONEY:
                     itoa(race_states[0].money_pickup_value, number, 10);
                     strcpy(label, "$");
                     strcat(label, number);
                     draw_small_text(y * 512 + 96 + x, label);
                     break;
-                case 4:
+                case PICKUP_DRUGS:
                     break;
-                case 5:
-                case 8:
+                case PICKUP_REPAIR_SMALL:
+                case PICKUP_REPAIR_LARGE:
                     itoa(race_pickups[index].value, number, 10);
                     strcat(number, "%");
                     draw_small_text(y * 512 + 96 + x, number);
                     break;
-                case 6:
+                case PICKUP_SECRET:
                     break;
-                case 7:
+                case PICKUP_MONEY_LARGE:
                     itoa(race_states[0].money_pickup_value * 10, number, 10);
                     strcpy(label, "$");
                     strcat(label, number);

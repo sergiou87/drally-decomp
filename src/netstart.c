@@ -614,15 +614,15 @@ void initialize_uart(unsigned port, unsigned irq, unsigned baud)
     do {
         status = inp(network_serial_port + UART_IIR) & 7;
         switch (status) {
-        case 0:
+        case UART_IIR_MODEM_STATUS:
             inp(network_serial_port + UART_MSR);
             break;
-        case 6:
+        case UART_IIR_LINE_STATUS:
             inp(network_serial_port + UART_LSR);
             break;
-        case 2:
+        case UART_IIR_TX_EMPTY:
             break;
-        case 4:
+        case UART_IIR_RX_DATA:
             inp(network_serial_port);
             break;
         }
